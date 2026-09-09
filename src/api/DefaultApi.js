@@ -408,16 +408,18 @@ export default class DefaultApi {
 
     /**
      * @param {String} xMarketplace Target Amazon Locale.
-     * @param {Object} opts Optional parameters
-     * @param {module:model/SearchItemsRequestContent} [searchItemsRequestContent] 
+     * @param {module:model/SearchItemsRequestContent} searchItemsRequestContent 
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with an object containing data of type {@link module:model/SearchItemsResponseContent} and HTTP response
      */
-    searchItemsWithHttpInfo(xMarketplace, opts) {
-      opts = opts || {};
-      let postBody = opts['searchItemsRequestContent'];
+    searchItemsWithHttpInfo(xMarketplace, searchItemsRequestContent) {
+      let postBody = searchItemsRequestContent;
       // verify the required parameter 'xMarketplace' is set
       if (xMarketplace === undefined || xMarketplace === null) {
         throw new Error("Missing the required parameter 'xMarketplace' when calling searchItems");
+      }
+      // verify the required parameter 'searchItemsRequestContent' is set
+      if (searchItemsRequestContent === undefined || searchItemsRequestContent === null) {
+        throw new Error("Missing the required parameter 'searchItemsRequestContent' when calling searchItems");
       }
 
       let pathParams = {
@@ -443,12 +445,11 @@ export default class DefaultApi {
 
     /**
      * @param {String} xMarketplace Target Amazon Locale.
-     * @param {Object} opts Optional parameters
-     * @param {module:model/SearchItemsRequestContent} opts.searchItemsRequestContent 
+     * @param {module:model/SearchItemsRequestContent} searchItemsRequestContent 
      * @return {Promise} a {@link https://www.promisejs.org/|Promise}, with data of type {@link module:model/SearchItemsResponseContent}
      */
-    searchItems(xMarketplace, opts) {
-      return this.searchItemsWithHttpInfo(xMarketplace, opts)
+    searchItems(xMarketplace, searchItemsRequestContent) {
+      return this.searchItemsWithHttpInfo(xMarketplace, searchItemsRequestContent)
         .then(function(response_and_data) {
           return response_and_data.data;
         });

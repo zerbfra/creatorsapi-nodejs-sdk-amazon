@@ -58,7 +58,7 @@ class ApiClient {
          * @default {}
          */
         this.defaultHeaders = {
-            'User-Agent': 'creatorsapi-nodejs-sdk/1.2.0'
+            'User-Agent': 'creatorsapi-nodejs-sdk/1.3.0'
         };
 
         /**

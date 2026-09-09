@@ -14,6 +14,7 @@
  */
 
 import ApiClient from '../ApiClient';
+import FeedType from './FeedType';
 
 /**
  * The GetFeedRequestContent model module.
@@ -54,6 +55,9 @@ class GetFeedRequestContent {
             if (data.hasOwnProperty('feedName')) {
                 obj['feedName'] = ApiClient.convertToType(data['feedName'], 'String');
             }
+            if (data.hasOwnProperty('feedType')) {
+                obj['feedType'] = FeedType.constructFromObject(data['feedType']);
+            }
         }
         return obj;
     }
@@ -87,6 +91,11 @@ GetFeedRequestContent.RequiredProperties = ["feedName"];
  * @member {String} feedName
  */
 GetFeedRequestContent.prototype['feedName'] = undefined;
+
+/**
+ * @member {module:model/FeedType} feedType
+ */
+GetFeedRequestContent.prototype['feedType'] = undefined;
 
 
 

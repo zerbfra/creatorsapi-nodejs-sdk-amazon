@@ -36,6 +36,7 @@ import DimensionBasedAttribute from './model/DimensionBasedAttribute';
 import ErrorData from './model/ErrorData';
 import ExternalIds from './model/ExternalIds';
 import Feed from './model/Feed';
+import FeedType from './model/FeedType';
 import GetBrowseNodesRequestContent from './model/GetBrowseNodesRequestContent';
 import GetBrowseNodesResource from './model/GetBrowseNodesResource';
 import GetBrowseNodesResponseContent from './model/GetBrowseNodesResponseContent';
@@ -78,6 +79,7 @@ import Rating from './model/Rating';
 import Refinement from './model/Refinement';
 import RefinementBin from './model/RefinementBin';
 import ReportMetadata from './model/ReportMetadata';
+import ReportType from './model/ReportType';
 import ResourceNotFoundExceptionResponseContent from './model/ResourceNotFoundExceptionResponseContent';
 import SavingBasisType from './model/SavingBasisType';
 import SearchItemsRequestContent from './model/SearchItemsRequestContent';
@@ -271,6 +273,12 @@ export {
      * @property {module:model/Feed}
      */
     Feed,
+
+    /**
+     * The FeedType model constructor.
+     * @property {module:model/FeedType}
+     */
+    FeedType,
 
     /**
      * The GetBrowseNodesRequestContent model constructor.
@@ -523,6 +531,12 @@ export {
      * @property {module:model/ReportMetadata}
      */
     ReportMetadata,
+
+    /**
+     * The ReportType model constructor.
+     * @property {module:model/ReportType}
+     */
+    ReportType,
 
     /**
      * The ResourceNotFoundExceptionResponseContent model constructor.

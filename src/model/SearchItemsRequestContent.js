@@ -30,10 +30,11 @@ class SearchItemsRequestContent {
      * Constructs a new <code>SearchItemsRequestContent</code>.
      * The request object for the search items operation. It contains the request parameters for the search items operation.
      * @alias module:model/SearchItemsRequestContent
+     * @param partnerTag {String} Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'
      */
-    constructor() { 
+    constructor(partnerTag) { 
         
-        SearchItemsRequestContent.initialize(this);
+        SearchItemsRequestContent.initialize(this, partnerTag);
     }
 
     /**
@@ -41,7 +42,8 @@ class SearchItemsRequestContent {
      * This method is used by the constructors of any subclasses, in order to implement multiple inheritance (mix-ins).
      * Only for internal use.
      */
-    static initialize(obj) { 
+    static initialize(obj, partnerTag) { 
+        obj['partnerTag'] = partnerTag;
     }
 
     /**
@@ -134,6 +136,12 @@ class SearchItemsRequestContent {
      * @return {boolean} to indicate whether the JSON data is valid with respect to <code>SearchItemsRequestContent</code>.
      */
     static validateJSON(data) {
+        // check to make sure all required properties are present in the JSON string
+        for (const property of SearchItemsRequestContent.RequiredProperties) {
+            if (!data.hasOwnProperty(property)) {
+                throw new Error("The required field `" + property + "` is not found in the JSON data: " + JSON.stringify(data));
+            }
+        }
         // ensure the json data is a string
         if (data['actor'] && !(typeof data['actor'] === 'string' || data['actor'] instanceof String)) {
             throw new Error("Expected the field `actor` to be a primitive type in the JSON string but got " + data['actor']);
@@ -193,7 +201,7 @@ class SearchItemsRequestContent {
 
 }
 
-
+SearchItemsRequestContent.RequiredProperties = ["partnerTag"];
 
 /**
  * Actor name associated with the item. You can enter all or part of the name.
@@ -296,7 +304,7 @@ SearchItemsRequestContent.prototype['minReviewsRating'] = undefined;
 SearchItemsRequestContent.prototype['minSavingPercent'] = undefined;
 
 /**
- * An alphanumeric token that uniquely identifies a partner. If the value of PartnerType is Associates, enter your Store Id or tracking ID.
+ * Unique Id for a partner. This is used to identify the associate tag for tracking affiliate commissions. Example: 'xyz-20'
  * @member {String} partnerTag
  */
 SearchItemsRequestContent.prototype['partnerTag'] = undefined;

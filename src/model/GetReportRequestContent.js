@@ -14,6 +14,7 @@
  */
 
 import ApiClient from '../ApiClient';
+import ReportType from './ReportType';
 
 /**
  * The GetReportRequestContent model module.
@@ -54,6 +55,9 @@ class GetReportRequestContent {
             if (data.hasOwnProperty('filename')) {
                 obj['filename'] = ApiClient.convertToType(data['filename'], 'String');
             }
+            if (data.hasOwnProperty('reportType')) {
+                obj['reportType'] = ReportType.constructFromObject(data['reportType']);
+            }
         }
         return obj;
     }
@@ -87,6 +91,11 @@ GetReportRequestContent.RequiredProperties = ["filename"];
  * @member {String} filename
  */
 GetReportRequestContent.prototype['filename'] = undefined;
+
+/**
+ * @member {module:model/ReportType} reportType
+ */
+GetReportRequestContent.prototype['reportType'] = undefined;
 
 
 

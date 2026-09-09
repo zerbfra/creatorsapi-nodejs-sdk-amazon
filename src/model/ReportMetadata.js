@@ -14,6 +14,7 @@
  */
 
 import ApiClient from '../ApiClient';
+import ReportType from './ReportType';
 
 /**
  * The ReportMetadata model module.
@@ -68,6 +69,9 @@ class ReportMetadata {
             }
             if (data.hasOwnProperty('lastModified')) {
                 obj['lastModified'] = ApiClient.convertToType(data['lastModified'], 'String');
+            }
+            if (data.hasOwnProperty('reportType')) {
+                obj['reportType'] = ReportType.constructFromObject(data['reportType']);
             }
         }
         return obj;
@@ -125,6 +129,11 @@ ReportMetadata.prototype['size'] = undefined;
  * @member {String} lastModified
  */
 ReportMetadata.prototype['lastModified'] = undefined;
+
+/**
+ * @member {module:model/ReportType} reportType
+ */
+ReportMetadata.prototype['reportType'] = undefined;
 
 
 

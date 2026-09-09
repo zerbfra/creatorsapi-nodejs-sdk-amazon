@@ -14,6 +14,7 @@
  */
 
 import ApiClient from '../ApiClient';
+import FeedType from './FeedType';
 
 /**
  * The Feed model module.
@@ -68,6 +69,9 @@ class Feed {
             }
             if (data.hasOwnProperty('lastUpdated')) {
                 obj['lastUpdated'] = ApiClient.convertToType(data['lastUpdated'], 'String');
+            }
+            if (data.hasOwnProperty('feedType')) {
+                obj['feedType'] = FeedType.constructFromObject(data['feedType']);
             }
         }
         return obj;
@@ -125,6 +129,11 @@ Feed.prototype['md5'] = undefined;
  * @member {String} lastUpdated
  */
 Feed.prototype['lastUpdated'] = undefined;
+
+/**
+ * @member {module:model/FeedType} feedType
+ */
+Feed.prototype['feedType'] = undefined;
 
 
 
